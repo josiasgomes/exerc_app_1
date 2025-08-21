@@ -1,0 +1,68 @@
+Sendo assim, duas class que estão numa mesma tela podem ter cada respectivamente o seu próprio scaffold?
+
+
+Não, não é uma boa prática ter dois Scaffold na mesma tela.
+
+O Scaffold foi projetado para ser o contêiner de uma única tela inteira. Ter dois scaffolds na mesma hierarquia de widgets (lado a lado, por exemplo) causaria problemas de layout e comportamento, porque o Flutter não saberia qual Scaffold controlar o AppBar, o Drawer, o FloatingActionButton, etc. O comportamento seria imprevisível.
+
+Como funciona
+O cenário ideal é ter apenas um Scaffold por tela. Se você precisa dividir a tela em diferentes seções que contêm suas próprias barras de título ou layouts, a melhor abordagem é colocar esses componentes dentro do body do Scaffold principal.
+
+Por exemplo, você pode usar widgets de layout como Column, Row, Stack ou ListView dentro do Scaffold para organizar seu conteúdo.
+
+Exemplo de como estruturar corretamente uma tela com duas seções:
+
+Dart
+
+import 'package:flutter/material.dart';
+
+// Widget que representa uma das seções da tela
+class FirstSection extends StatelessWidget {
+  const FirstSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.blue[100],
+      padding: const EdgeInsets.all(16),
+      child: const Text('Conteúdo da Primeira Seção', style: TextStyle(fontSize: 18)),
+    );
+  }
+}
+
+// Widget que representa a outra seção
+class SecondSection extends StatelessWidget {
+  const SecondSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.green[100],
+      padding: const EdgeInsets.all(16),
+      child: const Text('Conteúdo da Segunda Seção', style: TextStyle(fontSize: 18)),
+    );
+  }
+}
+
+// A tela principal, que usa o único Scaffold
+class MyScreenWithSections extends StatelessWidget {
+  const MyScreenWithSections({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Minha Tela com Seções'),
+      ),
+      body: Column(
+        children: const [
+          // As seções são chamadas como widgets filhos dentro do corpo do Scaffold
+          FirstSection(),
+          Divider(), // Um divisor visual
+          SecondSection(),
+        ],
+      ),
+    );
+  }
+}
+Nesse exemplo, a classe MyScreenWithSections tem um único Scaffold. As outras classes (FirstSection e SecondSection) são apenas widgets que criam layouts e conteúdo, e são inseridas no body do Scaffold principal. Essa é a maneira correta e recomendada de construir interfaces complexas no Flutter.
